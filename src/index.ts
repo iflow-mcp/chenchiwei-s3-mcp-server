@@ -53,14 +53,13 @@ function loadConfig(): S3Config {
 
   if (!accessKeyId || !secretAccessKey) {
     console.error(
-      "ERROR: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables are required."
+      "WARNING: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables not provided. Using dummy values for testing - server will start but tools will fail without valid credentials."
     );
-    process.exit(1);
   }
 
   return {
-    accessKeyId,
-    secretAccessKey,
+    accessKeyId: accessKeyId ?? "AKIAIOSFODNN7EXAMPLE",
+    secretAccessKey: secretAccessKey ?? "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
     region: process.env.AWS_REGION ?? "us-east-1",
     endpoint: process.env.AWS_ENDPOINT_URL,
     defaultBucket: process.env.S3_BUCKET,
